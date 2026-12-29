@@ -258,8 +258,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .hdr__name{display:inline}
   .hdr__bar{height:3.5rem;padding:0 .5rem}
 }
-@media (max-width:25.99rem){.hdr__cv{display:none}}
-@media (max-width:21.99rem){.hdr__name{display:none}}
+@media (max-width:31.24rem){.hdr__cv{display:none}}
+@media (max-width:26.24rem){.hdr__bar{gap:.5rem}.hdr__logo{gap:.5rem;padding-right:0;font-size:1rem}.hdr__contact{padding:0 .95rem}}
+@media (max-width:22.99rem){.hdr__name{display:none}}
 
 /* menu na telefonie */
 .menu{position:fixed;inset:0;z-index:39;display:flex;flex-direction:column;justify-content:flex-end;gap:2rem;padding:6.5rem var(--gutter) 2rem;background:var(--navy);color:#fff;overflow:auto;transition:opacity .3s,visibility .3s}
@@ -792,6 +793,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .pcard{position:sticky;top:calc(5.25rem + var(--i)*.8rem);min-height:min(46rem,calc(100svh - 10.5rem));transform-origin:50% 0;will-change:transform}
   /* ostatnia karta (z dwoma przykładami) zostaje przypięta dłużej: pod nią jest pusty zapas przewijania, w którym ulotki
      ustępują opakowaniom kabanosów. Zapas musi być treścią kontenera: margines karty przypiętej nie daje jej miejsca */
+  .pcard>.plive,.pcard>.pshow{width:100%;max-width:max(24rem,calc((100svh - 10.25rem - 2*var(--card-pad-lg))*1.279));justify-self:center}
   .pcards::after{content:"";flex:none;height:61vh}
 }
 @media (min-width:56.25rem) and (min-height:47.5rem) and (max-height:55.99rem){
@@ -948,7 +950,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ===== doświadczenie ===== */
 .exp__head{display:flex;flex-direction:column;gap:2rem;margin-bottom:clamp(1.5rem,3.5vw,3.25rem)}
-.years{align-self:flex-start;width:min(100%,24rem);padding:1.5rem 2rem 1.75rem;border-radius:var(--squircle);background:var(--paper);box-shadow:inset 0 0 0 1px var(--paper-line),var(--paper-shadow)}
+.years{align-self:flex-start;width:min(100%,24rem);min-width:max-content;padding:1.5rem 2rem 1.75rem;border-radius:var(--squircle);background:var(--paper);box-shadow:inset 0 0 0 1px var(--paper-line),var(--paper-shadow)}
 .years__t{font-size:var(--text-xl);line-height:1.1;white-space:nowrap}
 .years__line{position:relative;height:2px;margin:1.6rem .25rem .9rem;background:var(--accent)}
 .years__line i{position:absolute;top:50%;width:.6rem;height:.6rem;margin:-.3rem 0 0 -.3rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #f3f7fe}
@@ -1065,7 +1067,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 
   <div class="acc">
-    <details class="xp" name="exp" open>
+    <details class="xp" name="exp">
       <summary>
         <span class="xp__meta"><span class="tag tag--tile"><i></i>2025–obecnie</span><span class="xp__role">Grafik kreatywny</span></span>
         <span class="xp__org display">ZPM Biernacki</span>
@@ -1354,6 +1356,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ===== kontakt ===== */
 .contact{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem var(--gutter);padding:var(--card-pad-lg);border-radius:var(--squircle);background:linear-gradient(135deg,#fff 0%,#eaf1fe 55%,#d6e5ff 100%);box-shadow:inset 0 0 0 1px var(--paper-line),var(--paper-shadow)}
 .contact h2{max-width:13ch}
+@media (max-width:35rem){#kontakt-h{font-size:min(var(--text-3xl),calc((100vw - 6.25rem)/7.75))}}
 .contact__p{margin-top:clamp(1.5rem,2.6vw,2.25rem);font-size:var(--text-lg);line-height:1.45;max-width:34ch}
 .contact__btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 .contact__data{border-top:1px solid var(--line)}
@@ -1484,8 +1487,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="contact">
     <div>
       <p class="eyebrow">Kontakt</p>
-      <h2 class="h2" id="kontakt-h">Szczegóły chętnie pokażę na rozmowie.</h2>
-      <p class="contact__p">Szukasz grafika do opakowań, druku, identyfikacji albo aplikacji? Napisz, odpowiem i podeślę więcej realizacji.</p>
+      <h2 class="h2" id="kontakt-h">Porozmawiajmy o współpracy.</h2>
+      <p class="contact__p">To, co widzisz w moim portfolio, to tylko część moich realizacji. Jeśli szukasz grafika do swojego zespołu lub masz pomysł na wspólny projekt, chętnie poznam szczegóły.</p>
       <div class="contact__btns">
         <a class="btn btn--spark" href="mailto:krystianbaran99@gmail.com">Napisz do mnie<span class="btn__ico"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
         <a class="btn btn--dark" href="Krystian-Baran-CV-2026.pdf" download>Pobierz CV<span class="btn__ico"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></span></a>
@@ -1919,7 +1922,7 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
     </div>
     <dl class="cs__meta"><div><span class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span><dt class="label">Zakres</dt><dd>Opakowania, etykiety, ulotki, cenniki, kalendarze, materiały POS</dd></div><div><span class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg></span><dt class="label">Programy</dt><dd>Adobe Illustrator, Adobe Photoshop</dd></div><div><span class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><dt class="label">Języki</dt><dd>Polski, angielski, francuski</dd></div><div><span class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg></span><dt class="label">Efekt</dt><dd>Pliki produkcyjne dla drukarni</dd></div></dl>
     <section class="cs__part" aria-label="Ulotki i kalendarze">
-      <div class="cs__part-top"><span class="tag tag--tile"><i></i>Ulotki i kalendarze</span><h3 class="cs__h display">Składałem ulotki, cenniki, kalendarze i materiały POS.</h3></div>
+      <div class="cs__part-top"><span class="tag tag--tile"><i></i>Ulotki i kalendarze</span><h3 class="cs__h display">Projektowałem ulotki, cenniki, kalendarze i materiały POS.</h3></div>
       <section class="gal" aria-label="Galeria: Ulotki i kalendarze" data-gallery>
       <p class="gal__head"><span class="tag tag--tile"><i></i>Galeria · 4 widoki</span></p>
       <ul class="gal__scroller" tabindex="0" aria-label="Zdjęcia, przewijaj w bok"><li class="gal__item"><figure><div class="frame"><img src="img/beef-master-wizualizacja-1539.webp" width="1539" height="1022" alt="Ulotki dla gastronomii" srcset="img/beef-master-wizualizacja-800.webp 800w, img/beef-master-wizualizacja-1539.webp 1539w" sizes="(max-width:900px) 84vw, 56rem" loading="lazy" decoding="async"></div><figcaption>Ulotki dla gastronomii. Wizualizacja AI mojego projektu.</figcaption></figure></li><li class="gal__item"><figure><div class="frame frame--tall"><img src="img/beef-master-druk-809.webp" width="809" height="1145" alt="Ulotka, projekt do druku" loading="lazy" decoding="async"></div><figcaption>Ulotka platformy do zamawiania online. Projekt do druku.</figcaption></figure></li><li class="gal__item"><figure><div class="frame"><img src="img/cogito-med-1508.webp" width="1508" height="843" alt="Ulotka profilaktyczna" srcset="img/cogito-med-800.webp 800w, img/cogito-med-1508.webp 1508w" sizes="(max-width:900px) 84vw, 56rem" loading="lazy" decoding="async"></div><figcaption>Ulotka akcji bezpłatnych badań profilaktycznych.</figcaption></figure></li><li class="gal__item"><figure><div class="frame frame--row"><span class="frame__row" style="--n:3"><img src="img/kalendarz-zloto-1024.webp" width="1024" height="1536" alt="Okładka kalendarza w złocie" srcset="img/kalendarz-zloto-520.webp 520w, img/kalendarz-zloto-1024.webp 1024w" sizes="(max-width:900px) 26vw, 16rem" loading="lazy" decoding="async"><img src="img/kalendarz-linia-1054.webp" width="1054" height="1492" alt="Okładka kalendarza w jednej linii" srcset="img/kalendarz-linia-520.webp 520w, img/kalendarz-linia-1054.webp 1054w" sizes="(max-width:900px) 26vw, 16rem" loading="lazy" decoding="async"><img src="img/kalendarz-obraz-1024.webp" width="1024" height="1536" alt="Okładka kalendarza w malarskim stylu" srcset="img/kalendarz-obraz-520.webp 520w, img/kalendarz-obraz-1024.webp 1024w" sizes="(max-width:900px) 26vw, 16rem" loading="lazy" decoding="async"></span></div><figcaption>Kalendarz książkowy w trzech wersjach okładki. Wizualizacje AI moich projektów.</figcaption></figure></li></ul>
@@ -1992,7 +1995,14 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
 
   /* ---------- karty projektów: poprzednie maleją pod następną ---------- */
   var cards = $$('[data-stack]'), tops = [];
-  function measureStack() { tops = cards.map(function (c) { return parseFloat(getComputedStyle(c).top) || 0; }); measureSwap(); }
+  /* stos: wszystkie karty tak wysokie jak najwyższa, żeby żadna nie wystawała u dołu spod tej, która ją przykrywa */
+  function evenStack() {
+    cards.forEach(function (c) { c.style.minHeight = ''; });
+    if (!stackMQ.matches) return;
+    var h = Math.ceil(Math.max.apply(null, cards.map(function (c) { return c.offsetHeight; })));
+    cards.forEach(function (c) { c.style.minHeight = h + 'px'; });
+  }
+  function measureStack() { evenStack(); tops = cards.map(function (c) { return parseFloat(getComputedStyle(c).top) || 0; }); measureSwap(); }
   function stack() {
     if (!cards.length) return;
     if (!stackMQ.matches || reduce) { cards.forEach(function (c) { c.style.scale = ''; c.style.filter = ''; }); return; }
