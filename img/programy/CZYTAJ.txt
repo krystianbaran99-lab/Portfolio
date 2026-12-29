@@ -1,0 +1,9 @@
+Ikony programów na stronie (Illustrator, Photoshop, Firefly, Figma, GitHub, Firebase, Google Play Console, WordPress, ChatGPT, Claude, TikTok Studio).
+
+Dziesięć ikon to oryginalne ikony z arkusza „Ikony.png” dostarczonego przez Krystiana: wycięte bez zmian, z przezroczystym tłem.
+Ikona Firebase pochodzi z pliku „Firebase-sygnet.svg”, też od Krystiana: ten sam rysunek i te same kolory, tylko zapisany jako PNG.
+Każda ikona to jeden plik PNG (136 x 136 px). Strona bierze ją z tego folderu we wszystkich miejscach naraz:
+u góry strony i w sekcji „Programy”.
+
+Żeby zmienić ikonę, podmień plik na inny o tej samej nazwie (z rozszerzeniem .png).
+Najlepiej, żeby nowa ikona była kwadratowa, miała przezroczyste tło i co najmniej 160 px.
