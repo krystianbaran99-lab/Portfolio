@@ -612,7 +612,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .press::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/2rem 2rem,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/2rem 2rem}
 .press__lay{position:absolute;left:6%;right:6%;top:50%;aspect-ratio:1200/500;transform:translateY(-58%)}
 .oplate{opacity:var(--a1);border-radius:.25rem;background:linear-gradient(118deg,#8f9aa8 0%,#dfe5ec 30%,#a4afbc 52%,#e9eef3 74%,#96a2b0 100%);box-shadow:0 30px 50px -30px #000}
-.oplate__img{position:absolute;inset:0;background:#17628a;-webkit-mask:url(img/plyty/k.webp) 0 0/100% 100% no-repeat;mask:url(img/plyty/k.webp) 0 0/100% 100% no-repeat;clip-path:inset(0 calc((1 - var(--p1))*100%) 0 0);opacity:.92}
+.oplate__img{position:absolute;inset:0;background:#17628a;-webkit-mask:url(img/plyty2/k.webp) 0 0/100% 100% no-repeat;mask:url(img/plyty2/k.webp) 0 0/100% 100% no-repeat;clip-path:inset(0 calc((1 - var(--p1))*100%) 0 0);opacity:.92}
 .oplate__laser{position:absolute;top:-4%;bottom:-4%;left:calc(var(--p1)*100%);width:2px;margin-left:-1px;background:#BFE3FF;box-shadow:0 0 14px 4px rgba(120,176,255,.95),0 0 44px 12px rgba(38,110,255,.65);opacity:calc(var(--a1)*var(--lz,0))}
 .osheet{opacity:var(--a2);background:#fff;border-radius:.125rem;box-shadow:0 30px 50px -30px #000}
 .oink{position:absolute;inset:0;width:100%;height:100%;max-width:none;mix-blend-mode:multiply}
@@ -709,16 +709,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pswap{position:absolute;inset:0;display:block;overflow:hidden}
 .pswap--a{opacity:calc(1 - var(--ka,0));transform:translate3d(0,calc(var(--kay,0)*-7%),0) scale(calc(1 + var(--kay,0)*.14))}
 .pswap--b{background:#eae7ea;opacity:var(--kb,0)}
-/* kadr z kabanosami jest dużo szerszy od okna: widać jego środek, a w wąskim oknie przesuwa się w prawo o tyle,
-   żeby lewa paczka nie weszła pod plakietkę (--tagw: plakietka z odstępem; liczby: krawędzie paczek z duet.py) */
-.pswap__duo{--duox:clamp(0px,var(--tagw,11.5rem) - 31.21cqw,29.38cqw - .375rem);--duoy:calc((1 - var(--kby,0))*12%);
-  position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;translate:calc(-50% + var(--duox)) var(--duoy);transition:scale .8s var(--ease-out)}
+/* kadr z kabanosami jest dużo szerszy od okna: widać jego środek; -.875% wyrównuje parę paczek dokładnie na oś okna.
+   Gdy plakietka weszłaby na lewą paczkę (skrypt dodaje .is-tight), informacja o AI przechodzi do paska okna */
+.pswap__duo{--duoy:calc((1 - var(--kby,0))*12%);
+  position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;translate:-50.875% var(--duoy);transition:scale .8s var(--ease-out)}
 .pwin:hover .pswap__duo{scale:1.035}
 .pwin--swap .pwin__title{position:relative}
 .pwin__t{display:block;overflow:hidden;text-overflow:ellipsis}
 .pwin__t--a{opacity:calc(1 - var(--kt,0)*2);transform:translateY(calc(var(--kt,0)*-55%))}
 .pwin__t--b{position:absolute;inset:0;padding:inherit;opacity:calc(var(--kt,0)*2 - 1);transform:translateY(calc((1 - var(--kt,0))*55%))}
 .pwin--swap .pwin__ai{display:inline-grid;overflow:visible}
+.pwin__alt{display:none}
+.is-tight .pwin__t--b .pwin__std{display:none}
+.is-tight .pwin__t--b .pwin__alt{display:inline}
+.is-tight .pwin__ai{opacity:calc(1 - var(--kt,0)*2)}
 .pwin__w{grid-area:1/1;text-align:center}
 .pwin__w--a{opacity:calc(1 - var(--kt,0)*2)}
 .pwin__w--b{opacity:calc(var(--kt,0)*2 - 1)}
@@ -768,7 +772,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 @media (max-width:56.24rem){.pwin--swap .pwin__ai{left:.5rem;bottom:.5rem;padding:.25rem .6rem;font-size:.6875rem;letter-spacing:.06em}.pshow--site{aspect-ratio:10/8.2}.pwin__sp{display:none}.pwin__title{font-size:.6875rem;letter-spacing:0;padding:0 .5rem}.pshow__app{padding:.4rem .8rem .4rem .4rem}.pshow__app img{width:2.1rem;height:2.1rem}}
 /* najwęższe telefony: jeszcze węższa plakietka, żeby obok zmieściły się obie paczki */
-@media (max-width:22.4375rem){.pwin--swap .pwin__ai{padding:.25rem .5rem;letter-spacing:.03em}}
+@media (max-width:22.4375rem){.is-tight .pwin__title{padding:0 .3rem}.pwin--swap .pwin__ai{padding:.25rem .5rem;letter-spacing:.03em}}
 @media (min-width:56.25rem){
   .pcards{gap:var(--gap)}
   .pcard{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(2rem,4vw,4rem);padding:var(--card-pad-lg)}
@@ -862,7 +866,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <p class="pcard__claim">Robiłem opakowania, ulotki, cenniki, kalendarze i materiały POS.</p>
     <dl class="brief"><div><dt><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Zakres</dt><dd>Projekt, skład, korekta i prepress</dd></div><div><dt><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg>Programy</dt><dd>Adobe Illustrator, Adobe Photoshop</dd></div><div><dt><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>Przykłady</dt><dd>Ulotki dla gastronomii, opakowania kabanosów</dd></div><div><dt><svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg>Efekt</dt><dd>Pliki gotowe do produkcji</dd></div></dl>
   </div>
-  <a class="pwin pwin--swap" href="#projekt-druk" aria-label="Zobacz przykład: Projekty do druku" data-cursor="Zobacz"><span class="pwin__bar"><span class="pwin__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pwin__title"><span class="pwin__t pwin__t--a">Przykład: ulotki dla gastronomii</span><span class="pwin__t pwin__t--b">Przykład: kabanosy wołowe</span></span><span class="pwin__sp" aria-hidden="true"></span></span><span class="pwin__view"><span class="pswap pswap--a"><img class="cover" src="img/beef-master-wizualizacja-1539.webp" width="1539" height="1022" alt="Ulotki dla gastronomii" srcset="img/beef-master-wizualizacja-800.webp 800w, img/beef-master-wizualizacja-1539.webp 1539w" sizes="(max-width:900px) 92vw, 55vw" loading="lazy" decoding="async"></span><span class="pswap pswap--b"><img class="pswap__duo" src="img/kabanosy-duet-2400.webp" width="2400" height="800" alt="Kabanosy wołowe: opakowania w dwóch markach" srcset="img/kabanosy-duet-1200.webp 1200w, img/kabanosy-duet-2400.webp 2400w" sizes="(max-width:900px) 135vw, 82vw" loading="lazy" decoding="async"></span><span class="tag tag--card pwin__ai"><span class="pwin__w pwin__w--a">Wizualizacja AI</span><span class="pwin__w pwin__w--b">Wizualizacje AI</span></span></span></a>
+  <a class="pwin pwin--swap" href="#projekt-druk" aria-label="Zobacz przykład: Projekty do druku" data-cursor="Zobacz"><span class="pwin__bar"><span class="pwin__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pwin__title"><span class="pwin__t pwin__t--a">Przykład: ulotki dla gastronomii</span><span class="pwin__t pwin__t--b"><span class="pwin__std">Przykład: kabanosy wołowe</span><span class="pwin__alt">Kabanosy, wizualizacje AI</span></span></span><span class="pwin__sp" aria-hidden="true"></span></span><span class="pwin__view"><span class="pswap pswap--a"><img class="cover" src="img/beef-master-wizualizacja-1539.webp" width="1539" height="1022" alt="Ulotki dla gastronomii" srcset="img/beef-master-wizualizacja-800.webp 800w, img/beef-master-wizualizacja-1539.webp 1539w" sizes="(max-width:900px) 92vw, 55vw" loading="lazy" decoding="async"></span><span class="pswap pswap--b"><img class="pswap__duo" src="img/kabanosy-duet-2400.webp" width="2400" height="800" alt="Kabanosy wołowe: opakowania w dwóch markach" srcset="img/kabanosy-duet-1200.webp 1200w, img/kabanosy-duet-2400.webp 2400w" sizes="(max-width:900px) 135vw, 82vw" loading="lazy" decoding="async"></span><span class="tag tag--card pwin__ai"><span class="pwin__w pwin__w--a">Wizualizacja AI</span><span class="pwin__w pwin__w--b">Wizualizacje AI</span></span></span></a>
 </article>
   </div>
 </section>
@@ -883,10 +887,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <span class="press__label" id="press-label" aria-hidden="true">Gotowe ulotki</span>
         <div class="press__lay oplate" aria-hidden="true"><div class="oplate__img"></div><span class="oplate__laser"></span></div>
         <div class="press__lay osheet" aria-hidden="true">
-          <img class="oink oink--c" src="img/plyty/c.webp" width="1200" height="500" alt="" loading="lazy" decoding="async">
-          <img class="oink oink--m" src="img/plyty/m.webp" width="1200" height="500" alt="" loading="lazy" decoding="async">
-          <img class="oink oink--y" src="img/plyty/y.webp" width="1200" height="500" alt="" loading="lazy" decoding="async">
-          <img class="oink oink--k" src="img/plyty/k.webp" width="1200" height="500" alt="" loading="lazy" decoding="async">
+          <img class="oink oink--c" src="img/plyty2/c.webp" width="1200" height="500" alt="" loading="lazy" decoding="async">
+          <img class="oink oink--m" src="img/plyty2/m.webp" width="1200" height="500" alt="" loading="lazy" decoding="async">
+          <img class="oink oink--y" src="img/plyty2/y.webp" width="1200" height="500" alt="" loading="lazy" decoding="async">
+          <img class="oink oink--k" src="img/plyty2/k.webp" width="1200" height="500" alt="" loading="lazy" decoding="async">
           <span class="oreg oreg--l"><svg viewBox="0 0 24 24" class="r-c"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg><svg viewBox="0 0 24 24" class="r-m"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg><svg viewBox="0 0 24 24" class="r-y"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg><svg viewBox="0 0 24 24" class="r-k"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg></span>
           <span class="oreg oreg--r"><svg viewBox="0 0 24 24" class="r-c"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg><svg viewBox="0 0 24 24" class="r-m"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg><svg viewBox="0 0 24 24" class="r-y"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg><svg viewBox="0 0 24 24" class="r-k"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg></span>
         </div>
@@ -2025,7 +2029,10 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
     /* stos: zapas przewijania pod przypiętą kartą (pusty element na końcu listy kart i odstęp przed nim) */
     var par = swapCard.parentNode, after = getComputedStyle(par, '::after'), ah = parseFloat(after.height);
     swapRoom = (after.content !== 'none' && ah > 0) ? ah + (parseFloat(getComputedStyle(par).rowGap) || 0) : 0;
-    if (swapTag) swapCard.style.setProperty('--tagw', (swapTag.offsetLeft + swapTag.offsetWidth + 8) + 'px');
+    if (swapTag) {
+      var vw = swapTag.offsetParent;   /* .pwin__view; połowa szerokości pary paczek = 0,3475 wysokości kadru (duet.py) */
+      swapCard.classList.toggle('is-tight', swapTag.offsetLeft + swapTag.offsetWidth + 8 > vw.clientWidth / 2 - vw.clientHeight * .3475);
+    }
     swapP = -1;
   }
   function swap() {
