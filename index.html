@@ -4148,5 +4148,86 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
   size();
 })();
 </script>
+<style>
+/* ===== okienko z adresem (tylko komputer; na telefonie odnośnik od razu otwiera pocztę) ===== */
+.mailm{position:absolute;z-index:90;width:min(21rem,calc(100vw - 2rem));padding:.5rem;border-radius:1.5rem;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(11,20,55,.07),0 1.75rem 3.5rem -1rem rgba(11,20,80,.38);transform-origin:var(--ox,2rem) var(--oy,0%);animation:mailm .24s var(--ease-out)}
+.mailm[hidden]{display:none}
+@keyframes mailm{from{opacity:0;transform:scale(.94)}}
+.mailm__a{padding:.75rem .75rem .7rem;font-family:var(--font-display);font-stretch:108%;font-weight:500;font-size:1.06rem;line-height:1.25;letter-spacing:-.01em;user-select:all;overflow-wrap:anywhere}
+.mailm__i{display:flex;align-items:center;gap:.8rem;width:100%;padding:.5rem;border:0;border-radius:1.05rem;background:none;color:var(--ink);font:inherit;font-size:1rem;line-height:1.3;text-align:left;text-decoration:none;cursor:pointer;transition:background-color .18s}
+.mailm__i>span{display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;border-radius:.8rem;background:rgba(26,75,224,.09);color:var(--accent-text);transition:background-color .18s,color .18s}
+.mailm__i .ico{width:1.15rem;height:1.15rem}
+.mailm__i:hover{background:#eef3fe}
+.mailm__i:focus-visible{outline-offset:-2px;border-radius:1.05rem}
+.mailm__i.is-ok>span{background:var(--spark);color:var(--spark-ink)}
+@media (prefers-reduced-motion:reduce){.mailm{animation:none}}
+</style>
+<div class="mailm" id="mailm" role="dialog" aria-label="Napisz do mnie" hidden>
+  <p class="mailm__a">krystianbaran99@gmail.com</p>
+  <button type="button" class="mailm__i" data-mail="copy"><span><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></span><b style="font-weight:inherit" aria-live="polite">Skopiuj adres</b></button>
+  <a class="mailm__i" data-mail="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=krystianbaran99%40gmail.com" target="_blank" rel="noopener noreferrer"><span><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>Napisz w Gmailu</a>
+  <a class="mailm__i" data-mail="app" href="mailto:krystianbaran99@gmail.com"><span><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>Otwórz program pocztowy</a>
+</div>
+<script>
+/* Adres e-mail na komputerze: odnośnik mailto: nic nie robi, gdy w systemie nie ma programu pocztowego,
+   więc kliknięcie otwiera okienko: kopiuj adres, Gmail w przeglądarce albo program pocztowy. Na dotyku działa zwykły mailto:. */
+(function () {
+  'use strict';
+  var m = document.getElementById('mailm');
+  if (!m || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var copy = m.querySelector('[data-mail=copy]'), txt = copy.querySelector('b'), use = copy.querySelector('use'), from = null, tm = 0;
+
+  function reset() { clearTimeout(tm); copy.classList.remove('is-ok'); txt.textContent = 'Skopiuj adres'; use.setAttribute('href', '#i-copy'); }
+  function close(back) {
+    if (m.hidden) return;
+    m.hidden = true; reset();
+    if (from) { from.removeAttribute('aria-expanded'); if (back) from.focus({ preventScroll: true }); }
+    from = null;
+  }
+  function place(a) {
+    var r = a.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight, W = document.documentElement.clientWidth, g = 12;
+    var x = Math.max(16, Math.min(r.left > W / 2 && r.width < w ? r.right - w : r.left, W - w - 16)), up = r.bottom + g + h > innerHeight - 8 && r.top - g - h > 8;
+    m.style.left = x + scrollX + 'px';
+    m.style.top = (up ? r.top - g - h : r.bottom + g) + scrollY + 'px';
+    m.style.setProperty('--ox', Math.min(w - 24, Math.max(24, r.left + Math.min(40, r.width / 2) - x)) + 'px');
+    m.style.setProperty('--oy', up ? '100%' : '0%');
+  }
+  function done() {
+    copy.classList.add('is-ok'); txt.textContent = 'Skopiowano adres'; use.setAttribute('href', '#i-check');
+    clearTimeout(tm); tm = setTimeout(reset, 2600);
+  }
+  function old(t) {
+    var i = document.createElement('textarea'), ok = false;
+    i.value = t; i.setAttribute('readonly', ''); i.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    m.appendChild(i); i.select();
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    i.remove(); copy.focus({ preventScroll: true });
+    if (ok) return done();
+    var s = getSelection(), g = document.createRange(); g.selectNodeContents(m.querySelector('.mailm__a')); s.removeAllRanges(); s.addRange(g);
+    txt.textContent = 'Zaznaczone, wciśnij Ctrl+C';
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || !e.target.closest) return;
+    if (m.contains(e.target)) return;
+    var a = e.target.closest('a[href^="mailto:"]');
+    if (!a) return close();
+    e.preventDefault();
+    if (from === a) return close(true);
+    close();
+    from = a; a.setAttribute('aria-expanded', 'true'); m.hidden = false; place(a);
+    copy.focus({ preventScroll: true });
+  });
+  copy.addEventListener('click', function () {
+    var t = 'krystianbaran99@gmail.com';
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { old(t); });
+    else old(t);
+  });
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) setTimeout(function () { close(); }, 0); });
+  m.addEventListener('focusout', function (e) { if (e.relatedTarget && !m.contains(e.relatedTarget)) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
+  addEventListener('resize', function () { close(); });
+})();
+</script>
 </body>
 </html>
