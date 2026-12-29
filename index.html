@@ -567,7 +567,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bviews button:hover{color:#fff}
 .bviews button[aria-pressed="true"]{background:#fff;color:#0b1437}
 .bviews .ico{width:1.1em;height:1.1em}
-.stage__cap{min-height:1.35em;font-size:var(--text-xs);line-height:1.35;text-align:center;color:var(--on-card-soft)}
 .stage__fit{pointer-events:none;position:absolute;left:0;top:0;width:620px;height:600px;transform-origin:0 0;transform:scale(var(--s));perspective:1500px;perspective-origin:50% 44%}
 
 .carton{position:absolute;left:-90px;top:-271.500px;width:800px;height:1143px;transform-style:preserve-3d;transform:translate3d(var(--cx,0px),var(--cy,0px),0) scale(var(--zoom,1.12))}
@@ -935,6 +934,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pgame__list{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem .6rem;max-width:60rem;margin-inline:auto}
 .chip{display:flex;align-items:center;gap:.7rem;padding:.5rem 1.15rem .5rem .5rem;border-radius:1.1rem;white-space:nowrap;background:linear-gradient(180deg,#fff 0%,#eaf0fc 100%);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 16px 26px -14px rgba(2,6,30,.7);font-family:var(--font-display);font-stretch:108%;font-weight:500;font-size:1rem;letter-spacing:-.01em}
 .chip .app-ico{width:2.6rem;height:2.6rem;pointer-events:none;-webkit-user-drag:none}
+#pgame-glow{-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,#000 68%,transparent 100%)}
 .pgame .bbar{padding:.5rem .75rem 1.15rem}
 .pgame .bbar[hidden]{display:none}
 /* po włączeniu skryptu: każdy program ma własne ciało w silniku fizyki */
@@ -1031,7 +1031,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section class="sec tools" id="programy" aria-labelledby="programy-h">
   <div class="page-x sec__head sec__head--center">
     <p class="eyebrow eyebrow--center">Programy</p>
-    <h2 class="h2" id="programy-h">Programy, w których pracuję</h2>
+    <h2 class="h2" id="programy-h">Programy, w których pracuję</h2>
     <p class="lead">Od pierwszego szkicu po plik produkcyjny, wydanie aplikacji i film, który ją promuje.</p>
   </div>
   <div class="page-x">
@@ -1057,7 +1057,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <button type="button" data-lay="tidy" aria-pressed="true">Ułożone</button>
           <button type="button" data-lay="loose" aria-pressed="false">Rozsypane</button>
         </div>
-        <p class="stage__cap" id="pgame-cap"></p>
       </div>
     </div>
   </div>
@@ -2946,15 +2945,9 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
   var list = document.getElementById('pgame-list');
   var glowBox = document.getElementById('pgame-glow');
   var bar = document.getElementById('pgame-bar');
-  var cap = document.getElementById('pgame-cap');
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('[data-lay]'));
   var chips = Array.prototype.slice.call(list.children);
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  var CAP = {
-    tidy: fine ? 'Złap program i rzuć. Wróci na swoje miejsce.' : 'Stuknij program albo przesuń go w bok.',
-    loose: fine ? 'Grawitacja włączona. Złap program i rzuć.' : 'Grawitacja włączona. Stuknij program.'
-  };
 
   /* --- strojenie --- */
   var STEP = 1000 / 60;              // stały krok silnika (ms)
@@ -3192,7 +3185,6 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
       }
     });
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lay') === next)); });
-    cap.textContent = CAP[next];
     if (byUser) clearTimeout(autoTidy);
     wake();
   }
