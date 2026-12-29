@@ -702,7 +702,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pwin__view .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s var(--ease-out)}
 .pwin__view .cover--top{object-position:50% 0}
 .pwin:hover .cover{scale:1.035}
-.pwin__ai{position:absolute;left:.75rem;bottom:.75rem;background:rgba(6,14,52,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);letter-spacing:.14em}
 .pduo{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#070d2c}
 /* okno z dwoma przykładami: przy przewijaniu pierwszy (ulotki) odpływa w górę i gaśnie, w jego miejscu pojawia się drugi
    (opakowania kabanosów), a paczki dojeżdżają od dołu. Postęp 0..1 ustawia skrypt na karcie: --ka i --kb to krycie,
@@ -710,8 +709,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pswap{position:absolute;inset:0;display:block;overflow:hidden}
 .pswap--a{opacity:calc(1 - var(--ka,0));transform:translate3d(0,calc(var(--kay,0)*-7%),0) scale(calc(1 + var(--kay,0)*.14))}
 .pswap--b{background:#eae7ea;opacity:var(--kb,0)}
-/* kadr z kabanosami jest dużo szerszy od okna: widać jego środek; -.875% wyrównuje parę paczek dokładnie na oś okna.
-   Gdy plakietka weszłaby na lewą paczkę (skrypt dodaje .is-tight), informacja o AI przechodzi do paska okna */
+/* kadr z kabanosami jest dużo szerszy od okna: widać jego środek; -.875% wyrównuje parę paczek dokładnie na oś okna. */
 .pswap__duo{--duoy:calc((1 - var(--kby,0))*12%);
   position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;translate:-50.875% var(--duoy);transition:scale .8s var(--ease-out)}
 .pwin:hover .pswap__duo{scale:1.035}
@@ -719,14 +717,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pwin__t{display:block;overflow:hidden;text-overflow:ellipsis}
 .pwin__t--a{opacity:calc(1 - var(--kt,0)*2);transform:translateY(calc(var(--kt,0)*-55%))}
 .pwin__t--b{position:absolute;inset:0;padding:inherit;opacity:calc(var(--kt,0)*2 - 1);transform:translateY(calc((1 - var(--kt,0))*55%))}
-.pwin--swap .pwin__ai{display:inline-grid;overflow:visible}
-.pwin__alt{display:none}
-.is-tight .pwin__t--b .pwin__std{display:none}
-.is-tight .pwin__t--b .pwin__alt{display:inline}
-.is-tight .pwin__ai{opacity:calc(1 - var(--kt,0)*2)}
-.pwin__w{grid-area:1/1;text-align:center}
-.pwin__w--a{opacity:calc(1 - var(--kt,0)*2)}
-.pwin__w--b{opacity:calc(var(--kt,0)*2 - 1)}
 @media (prefers-reduced-motion:reduce){.pswap--a,.pwin__t--a,.pwin__t--b{transform:none}.pswap__duo{--duoy:0%}}
 .pduo img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;transition:scale .8s var(--ease-out)}
 .pwin:hover .pduo img{scale:1.035}
@@ -771,9 +761,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pshow--site .phone{--pw:25cqw;right:1cqw;bottom:2cqh;z-index:2;transform:translate(calc(var(--tx)*1.4cqw),calc(var(--ty)*.8cqw)) rotate(4deg)}
 .pshow--site:hover .phone{transform:translate(calc(var(--tx)*1.4cqw + 1cqw),calc(var(--ty)*.8cqw - 1cqw)) rotate(6deg)}
 
-@media (max-width:56.24rem){.pwin--swap .pwin__ai{left:.5rem;bottom:.5rem;padding:.25rem .6rem;font-size:.6875rem;letter-spacing:.06em}.pshow--site{aspect-ratio:10/8.2}.pwin__sp{display:none}.pwin__title{font-size:.6875rem;letter-spacing:0;padding:0 .5rem}.pshow__app{padding:.4rem .8rem .4rem .4rem}.pshow__app img{width:2.1rem;height:2.1rem}}
+@media (max-width:56.24rem){.pshow--site{aspect-ratio:10/8.2}.pwin__sp{display:none}.pwin__title{font-size:.6875rem;letter-spacing:0;padding:0 .5rem}.pshow__app{padding:.4rem .8rem .4rem .4rem}.pshow__app img{width:2.1rem;height:2.1rem}}
 /* najwęższe telefony: jeszcze węższa plakietka, żeby obok zmieściły się obie paczki */
-@media (max-width:22.4375rem){.is-tight .pwin__title{padding:0 .3rem}.pwin--swap .pwin__ai{padding:.25rem .5rem;letter-spacing:.03em}}
 @media (min-width:56.25rem){
   .pcards{gap:var(--gap)}
   .pcard{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(2rem,4vw,4rem);padding:var(--card-pad-lg)}
@@ -867,7 +856,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <p class="pcard__claim">Robiłem opakowania, ulotki, cenniki, kalendarze i materiały POS.</p>
     <dl class="brief"><div><dt><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Zakres</dt><dd>Projekt, skład, korekta i prepress</dd></div><div><dt><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg>Programy</dt><dd>Adobe Illustrator, Adobe Photoshop</dd></div><div><dt><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>Przykłady</dt><dd>Ulotki dla gastronomii, opakowania kabanosów</dd></div><div><dt><svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg>Efekt</dt><dd>Pliki gotowe do produkcji</dd></div></dl>
   </div>
-  <a class="pwin pwin--swap" href="#projekt-druk" aria-label="Zobacz przykład: Projekty do druku" data-cursor="Zobacz"><span class="pwin__bar"><span class="pwin__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pwin__title"><span class="pwin__t pwin__t--a">Przykład: ulotki dla gastronomii</span><span class="pwin__t pwin__t--b"><span class="pwin__std">Przykład: kabanosy wołowe</span><span class="pwin__alt">Kabanosy, wizualizacje AI</span></span></span><span class="pwin__sp" aria-hidden="true"></span></span><span class="pwin__view"><span class="pswap pswap--a"><img class="cover" src="img/beef-master-wizualizacja-1539.webp" width="1539" height="1022" alt="Ulotki dla gastronomii" srcset="img/beef-master-wizualizacja-800.webp 800w, img/beef-master-wizualizacja-1539.webp 1539w" sizes="(max-width:900px) 92vw, 55vw" loading="lazy" decoding="async"></span><span class="pswap pswap--b"><img class="pswap__duo" src="img/kabanosy-duet-2400.webp" width="2400" height="800" alt="Kabanosy wołowe: opakowania w dwóch markach" srcset="img/kabanosy-duet-1200.webp 1200w, img/kabanosy-duet-2400.webp 2400w" sizes="(max-width:900px) 135vw, 82vw" loading="lazy" decoding="async"></span><span class="tag tag--card pwin__ai"><span class="pwin__w pwin__w--a">Wizualizacja AI</span><span class="pwin__w pwin__w--b">Wizualizacje AI</span></span></span></a>
+  <a class="pwin pwin--swap" href="#projekt-druk" aria-label="Zobacz przykład: Projekty do druku" data-cursor="Zobacz"><span class="pwin__bar"><span class="pwin__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pwin__title"><span class="pwin__t pwin__t--a">Przykład: ulotki dla gastronomii</span><span class="pwin__t pwin__t--b">Przykład: kabanosy wołowe</span></span><span class="pwin__sp" aria-hidden="true"></span></span><span class="pwin__view"><span class="pswap pswap--a"><img class="cover" src="img/beef-master-wizualizacja-1539.webp" width="1539" height="1022" alt="Ulotki dla gastronomii" srcset="img/beef-master-wizualizacja-800.webp 800w, img/beef-master-wizualizacja-1539.webp 1539w" sizes="(max-width:900px) 92vw, 55vw" loading="lazy" decoding="async"></span><span class="pswap pswap--b"><img class="pswap__duo" src="img/kabanosy-duet-2400.webp" width="2400" height="800" alt="Kabanosy wołowe: opakowania w dwóch markach" srcset="img/kabanosy-duet-1200.webp 1200w, img/kabanosy-duet-2400.webp 2400w" sizes="(max-width:900px) 135vw, 82vw" loading="lazy" decoding="async"></span></span></a>
 </article>
   </div>
 </section>
@@ -899,7 +888,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <span class="press__inks"><i>C</i><i>M</i><i>Y</i><i>K</i></span>
           <span class="press__read" id="press-read">Pasowanie: <b>0,00&nbsp;mm</b></span>
         </div>
-        <figure class="oshelf"><img src="img/beef-master-wizualizacja-1539.webp" srcset="img/beef-master-wizualizacja-800.webp 800w, img/beef-master-wizualizacja-1539.webp 1539w" sizes="(max-width:56rem) 92vw, 46rem" width="1539" height="1022" alt="" loading="lazy" decoding="async"><span class="tag tag--card pwin__ai">Wizualizacja AI</span></figure>
+        <figure class="oshelf"><img src="img/beef-master-wizualizacja-1539.webp" srcset="img/beef-master-wizualizacja-800.webp 800w, img/beef-master-wizualizacja-1539.webp 1539w" sizes="(max-width:56rem) 92vw, 46rem" width="1539" height="1022" alt="" loading="lazy" decoding="async"></figure>
       </div>
     </div>
   </div>
@@ -1930,7 +1919,7 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
       <div class="cs__part-top"><span class="tag tag--tile"><i></i>Ulotki i kalendarze</span><h3 class="cs__h display">Projektowałem ulotki, cenniki, kalendarze i materiały POS.</h3></div>
       <section class="gal" aria-label="Galeria: Ulotki i kalendarze" data-gallery>
       <p class="gal__head"><span class="tag tag--tile"><i></i>Galeria · 4 widoki</span></p>
-      <ul class="gal__scroller" tabindex="0" aria-label="Zdjęcia, przewijaj w bok"><li class="gal__item"><figure><div class="frame"><img src="img/beef-master-wizualizacja-1539.webp" width="1539" height="1022" alt="Ulotki dla gastronomii" srcset="img/beef-master-wizualizacja-800.webp 800w, img/beef-master-wizualizacja-1539.webp 1539w" sizes="(max-width:900px) 84vw, 56rem" loading="lazy" decoding="async"></div><figcaption>Ulotki dla gastronomii. Wizualizacja AI mojego projektu.</figcaption></figure></li><li class="gal__item"><figure><div class="frame frame--tall"><img src="img/beef-master-druk-809.webp" width="809" height="1145" alt="Ulotka, projekt do druku" loading="lazy" decoding="async"></div><figcaption>Ulotka platformy do zamawiania online. Projekt do druku.</figcaption></figure></li><li class="gal__item"><figure><div class="frame"><img src="img/cogito-med-1508.webp" width="1508" height="843" alt="Ulotka profilaktyczna" srcset="img/cogito-med-800.webp 800w, img/cogito-med-1508.webp 1508w" sizes="(max-width:900px) 84vw, 56rem" loading="lazy" decoding="async"></div><figcaption>Ulotka akcji bezpłatnych badań profilaktycznych.</figcaption></figure></li><li class="gal__item"><figure><div class="frame frame--row"><span class="frame__row" style="--n:3"><img src="img/kalendarz-zloto-1024.webp" width="1024" height="1536" alt="Okładka kalendarza w złocie" srcset="img/kalendarz-zloto-520.webp 520w, img/kalendarz-zloto-1024.webp 1024w" sizes="(max-width:900px) 26vw, 16rem" loading="lazy" decoding="async"><img src="img/kalendarz-linia-1054.webp" width="1054" height="1492" alt="Okładka kalendarza w jednej linii" srcset="img/kalendarz-linia-520.webp 520w, img/kalendarz-linia-1054.webp 1054w" sizes="(max-width:900px) 26vw, 16rem" loading="lazy" decoding="async"><img src="img/kalendarz-obraz-1024.webp" width="1024" height="1536" alt="Okładka kalendarza w malarskim stylu" srcset="img/kalendarz-obraz-520.webp 520w, img/kalendarz-obraz-1024.webp 1024w" sizes="(max-width:900px) 26vw, 16rem" loading="lazy" decoding="async"></span></div><figcaption>Kalendarz książkowy w trzech wersjach okładki. Wizualizacje AI moich projektów.</figcaption></figure></li></ul>
+      <ul class="gal__scroller" tabindex="0" aria-label="Zdjęcia, przewijaj w bok"><li class="gal__item"><figure><div class="frame"><img src="img/beef-master-wizualizacja-1539.webp" width="1539" height="1022" alt="Ulotki dla gastronomii" srcset="img/beef-master-wizualizacja-800.webp 800w, img/beef-master-wizualizacja-1539.webp 1539w" sizes="(max-width:900px) 84vw, 56rem" loading="lazy" decoding="async"></div><figcaption>Ulotki dla gastronomii. Wizualizacja mojego projektu.</figcaption></figure></li><li class="gal__item"><figure><div class="frame frame--tall"><img src="img/beef-master-druk-809.webp" width="809" height="1145" alt="Ulotka, projekt do druku" loading="lazy" decoding="async"></div><figcaption>Ulotka platformy do zamawiania online. Projekt do druku.</figcaption></figure></li><li class="gal__item"><figure><div class="frame"><img src="img/cogito-med-1508.webp" width="1508" height="843" alt="Ulotka profilaktyczna" srcset="img/cogito-med-800.webp 800w, img/cogito-med-1508.webp 1508w" sizes="(max-width:900px) 84vw, 56rem" loading="lazy" decoding="async"></div><figcaption>Ulotka akcji bezpłatnych badań profilaktycznych.</figcaption></figure></li><li class="gal__item"><figure><div class="frame frame--row"><span class="frame__row" style="--n:3"><img src="img/kalendarz-zloto-1024.webp" width="1024" height="1536" alt="Okładka kalendarza w złocie" srcset="img/kalendarz-zloto-520.webp 520w, img/kalendarz-zloto-1024.webp 1024w" sizes="(max-width:900px) 26vw, 16rem" loading="lazy" decoding="async"><img src="img/kalendarz-linia-1054.webp" width="1054" height="1492" alt="Okładka kalendarza w jednej linii" srcset="img/kalendarz-linia-520.webp 520w, img/kalendarz-linia-1054.webp 1054w" sizes="(max-width:900px) 26vw, 16rem" loading="lazy" decoding="async"><img src="img/kalendarz-obraz-1024.webp" width="1024" height="1536" alt="Okładka kalendarza w malarskim stylu" srcset="img/kalendarz-obraz-520.webp 520w, img/kalendarz-obraz-1024.webp 1024w" sizes="(max-width:900px) 26vw, 16rem" loading="lazy" decoding="async"></span></div><figcaption>Kalendarz książkowy w trzech wersjach okładki. Wizualizacje moich projektów.</figcaption></figure></li></ul>
       <div class="gal__ctrl">
         <span class="gal__bar" aria-hidden="true"><i></i></span>
         <span class="gal__count"><b>01</b> / 04</span>
@@ -1943,7 +1932,7 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
       <div class="cs__part-top"><span class="tag tag--tile"><i></i>Opakowania</span><h3 class="cs__h display">Robiłem różnego rodzaju opakowania dla branży spożywczej.</h3></div>
       <section class="gal" aria-label="Galeria: Opakowania" data-gallery>
       <p class="gal__head"><span class="tag tag--tile"><i></i>Galeria · 2 widoki</span></p>
-      <ul class="gal__scroller" tabindex="0" aria-label="Zdjęcia, przewijaj w bok"><li class="gal__item"><figure><div class="frame frame--tall"><img src="img/kabanosy-biernacki-941.webp" width="941" height="1672" alt="Kabanosy wołowe Biernacki" srcset="img/kabanosy-biernacki-470.webp 470w, img/kabanosy-biernacki-941.webp 941w" sizes="(max-width:900px) 84vw, 56rem" loading="lazy" decoding="async"></div><figcaption>Kabanosy wołowe w tradycyjnej odsłonie. Wizualizacja AI mojego projektu opakowania.</figcaption></figure></li><li class="gal__item"><figure><div class="frame frame--tall"><img src="img/kabanosy-beef-master-1086.webp" width="1086" height="1448" alt="Kabanosy wołowe Beef Master" srcset="img/kabanosy-beef-master-540.webp 540w, img/kabanosy-beef-master-1086.webp 1086w" sizes="(max-width:900px) 84vw, 56rem" loading="lazy" decoding="async"></div><figcaption>Ten sam produkt w drugiej marce. Wizualizacja AI mojego projektu opakowania.</figcaption></figure></li></ul>
+      <ul class="gal__scroller" tabindex="0" aria-label="Zdjęcia, przewijaj w bok"><li class="gal__item"><figure><div class="frame frame--tall"><img src="img/kabanosy-biernacki-941.webp" width="941" height="1672" alt="Kabanosy wołowe Biernacki" srcset="img/kabanosy-biernacki-470.webp 470w, img/kabanosy-biernacki-941.webp 941w" sizes="(max-width:900px) 84vw, 56rem" loading="lazy" decoding="async"></div><figcaption>Kabanosy wołowe w tradycyjnej odsłonie. Wizualizacja mojego projektu opakowania.</figcaption></figure></li><li class="gal__item"><figure><div class="frame frame--tall"><img src="img/kabanosy-beef-master-1086.webp" width="1086" height="1448" alt="Kabanosy wołowe Beef Master" srcset="img/kabanosy-beef-master-540.webp 540w, img/kabanosy-beef-master-1086.webp 1086w" sizes="(max-width:900px) 84vw, 56rem" loading="lazy" decoding="async"></div><figcaption>Ten sam produkt w drugiej marce. Wizualizacja mojego projektu opakowania.</figcaption></figure></li></ul>
       <div class="gal__ctrl">
         <span class="gal__bar" aria-hidden="true"><i></i></span>
         <span class="gal__count"><b>01</b> / 02</span>
@@ -2022,7 +2011,7 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
   }
 
   /* ---------- projekty do druku: w oknie karty ulotki ustępują opakowaniom kabanosów ---------- */
-  var swapCard = $('.pcard[data-swap]'), swapView = swapCard && $('.pwin__view', swapCard), swapTag = swapCard && $('.pwin__ai', swapCard);
+  var swapCard = $('.pcard[data-swap]'), swapView = swapCard && $('.pwin__view', swapCard);
   var swapRoom = 0, swapP = -1;
   var ease = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
   function measureSwap() {
@@ -2030,10 +2019,6 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
     /* stos: zapas przewijania pod przypiętą kartą (pusty element na końcu listy kart i odstęp przed nim) */
     var par = swapCard.parentNode, after = getComputedStyle(par, '::after'), ah = parseFloat(after.height);
     swapRoom = (after.content !== 'none' && ah > 0) ? ah + (parseFloat(getComputedStyle(par).rowGap) || 0) : 0;
-    if (swapTag) {
-      var vw = swapTag.offsetParent;   /* .pwin__view; połowa szerokości pary paczek = 0,3475 wysokości kadru (duet.py) */
-      swapCard.classList.toggle('is-tight', swapTag.offsetLeft + swapTag.offsetWidth + 8 > vw.clientWidth / 2 - vw.clientHeight * .3475);
-    }
     swapP = -1;
   }
   function swap() {
