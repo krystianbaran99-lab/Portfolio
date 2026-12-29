@@ -14,11 +14,11 @@
 <meta property="og:title" content="Krystian Baran – projektant graficzny">
 <meta property="og:description" content="Opakowania, druk, stoiska targowe, identyfikacja marek, UX/UI aplikacji i strony internetowe. Portfolio i CV.">
 <meta property="og:url" content="https://krystianbaran.pro/">
-<meta property="og:image" content="https://krystianbaran.pro/og.jpg">
+<meta property="og:image" content="https://krystianbaran.pro/og-kb.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="ikona-kb.svg" type="image/svg+xml">
+<link rel="icon" href="ikona-kb-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="ikona-kb-180.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/MonaSans-var-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/Inter-Regular.woff2" crossorigin>
 <style>
@@ -235,7 +235,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* pasek ma narożniki równoległe do niebieskiej karty: jej promień minus odstęp .75rem */
 .hdr__bar{--hr:calc(var(--squircle) - .75rem);--hi:clamp(.625rem,calc(var(--hr) - .625rem),1.25rem);pointer-events:auto;position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.75rem;padding:0 .625rem;border-radius:var(--hr);color:var(--ink);background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.95);box-shadow:0 18px 40px -24px rgba(13,36,120,.6),0 0 0 1px rgba(13,36,120,.05);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
 .hdr__logo{display:flex;align-items:center;gap:.7rem;padding-right:.5rem;border-radius:var(--hi);font-family:var(--font-display);font-stretch:108%;font-weight:600;font-size:1.0625rem;letter-spacing:-.02em;white-space:nowrap}
-.hdr__mark{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:var(--hi);background:linear-gradient(140deg,#3b86ff,#1238c8);color:#fff;font-stretch:118%;font-size:1rem;letter-spacing:-.05em;box-shadow:inset 0 1px rgba(255,255,255,.35)}
+.hdr__mark{flex:none;width:2.5rem;height:2.5rem}
+.hdr__mark svg{display:block;width:100%;height:100%}
 .nav{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:.125rem}
 .nav__link{display:flex;align-items:center;height:2.5rem;padding:0 .95rem;border-radius:var(--hi);font-size:.9375rem;font-weight:500;color:var(--ink-soft);white-space:nowrap;transition:color .2s,background-color .25s}
 .nav__link:hover,.nav__link:focus-visible{color:var(--ink);background:rgba(var(--a),.08)}
@@ -425,7 +426,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <header class="hdr" id="hdr" data-hidden="false">
   <div class="hdr__bar">
-    <a class="hdr__logo" href="#top" aria-label="Krystian Baran, początek strony"><span class="hdr__mark" aria-hidden="true">KB</span><span class="hdr__name">Krystian Baran</span></a>
+    <a class="hdr__logo" href="#top" aria-label="Krystian Baran, początek strony"><span class="hdr__mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><path fill="#1a4be0" d="M224 0H800A224 224 0 0 1 1024 224V800A224 224 0 0 1 800 1024H224A224 224 0 0 1 0 800V224A224 224 0 0 1 224 0Z"/><path fill="#fff" fill-rule="evenodd" d="M88 256H236V448L410 256H576L346 532L548 768H386L236 590V768H88ZM626 256H764C840 256 888 302 888 371C888 420 864 461 824 478C896 493 938 545 938 614C938 704 874 768 780 768H598L396 532ZM622 344V444H726C759 444 780 424 780 394C780 364 759 344 726 344ZM592 536V670H735C781 670 810 644 810 603C810 562 781 536 735 536Z"/></svg></span><span class="hdr__name">Krystian Baran</span></a>
     <nav class="nav" aria-label="Główna">
       <a class="nav__link" href="#projekty">Projekty</a>
       <a class="nav__link" href="#programy">Programy</a>
