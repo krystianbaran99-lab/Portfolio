@@ -2965,7 +2965,6 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
   var WIND = .032, REACH = 120;      // kursor rozpycha programy: siła na piksel ruchu i zasięg (px)
   var VMAX = 42;                     // ograniczenie prędkości (px na krok)
   var PAD = 8;                       // odstęp ścian i dna od krawędzi pudełka (px)
-  var DROP_HOLD = 2600;              // po wsypaniu programy same się układają (ms)
 
   var M = null, engine = null, items = [], roof = null, roofLow = false, T = 400;
   var W = 0, H = 0, builtW = 0;
@@ -2975,7 +2974,7 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
   var hold = null;                   // złapany program albo dotknięte puste miejsce
   var ptr = { x: 0, y: 0, t: 0, on: false };
   var scr = { y: 0, a: 0 };
-  var autoTidy = 0, resizeTimer = 0;
+  var resizeTimer = 0;
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -3046,7 +3045,6 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
 
   function teardown() {
     live = false; hold = null;
-    clearTimeout(autoTidy);
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     if (engine) { M.Events.off(engine, 'beforeUpdate', forces); M.Engine.clear(engine); engine = null; }
     box.classList.remove('is-live');
@@ -3185,28 +3183,7 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
       }
     });
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lay') === next)); });
-    if (byUser) clearTimeout(autoTidy);
     wake();
-  }
-
-  // programy czekają nad pudełkiem, poza widokiem
-  function park() {
-    var order = items.slice().sort(function () { return Math.random() - .5; });
-    order.forEach(function (it, i) {
-      var x = PAD + it.w / 2 + 8 + Math.random() * Math.max(1, W - it.w - 2 * PAD - 16);
-      place(it, x, -it.h * .75 - i * it.h * 1.15 - Math.random() * 30, rnd(-.6, .6));
-      M.Body.setAngularVelocity(it.body, rnd(-.05, .05));
-      it.gx = x; it.gy = -it.gh;
-    });
-    paint();
-  }
-
-  // wsypanie do pudełka, a po chwili samo ułożenie w rzędy
-  function drop() {
-    if (dropped) return;
-    dropped = true;
-    setMode('loose');
-    autoTidy = setTimeout(function () { if (live && mode === 'loose') setMode('tidy'); }, DROP_HOLD);
   }
 
   /* --- kursor i dotyk --- */
@@ -3321,23 +3298,12 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
     });
   });
 
-  /* --- start: silnik wczytuje się, gdy sekcja jest blisko; wsypanie, gdy pudełko widać --- */
+  /* --- start: silnik wczytuje się, gdy sekcja jest blisko --- */
   function start() {
     build();
     bar.hidden = false;
     setMode('tidy');
-    var r = stage.getBoundingClientRect(), vh = window.innerHeight;
-    if (r.top < vh * .72 && r.bottom > vh * .28) {
-      // pudełko już jest na ekranie: bez wsypywania, programy tylko drgną
-      dropped = true;
-      items.forEach(function (it) { kick(it, rnd(-2, 2), rnd(-3, 1), rnd(-.05, .05)); });
-    } else {
-      park();
-      var seen = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { seen.disconnect(); drop(); }
-      }, { threshold: .35 });
-      seen.observe(stage);
-    }
+    dropped = true;                  // od razu ułożone; rozsypują się tylko po kliknięciu
     new IntersectionObserver(function (es) {
       visible = es[0].isIntersecting;
       wake();
