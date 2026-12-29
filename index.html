@@ -14,7 +14,7 @@
 <meta property="og:title" content="Krystian Baran – projektant graficzny">
 <meta property="og:description" content="Opakowania, druk, stoiska targowe, identyfikacja marek, UX/UI aplikacji i strony internetowe. Portfolio.">
 <meta property="og:url" content="https://krystianbaran.pro/">
-<meta property="og:image" content="https://krystianbaran.pro/og-k.jpg">
+<meta property="og:image" content="https://krystianbaran.pro/og-k2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="ikona-k.svg" sizes="any" type="image/svg+xml">
 <link rel="icon" href="ikona-k-96.png" sizes="96x96" type="image/png">
@@ -300,9 +300,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero__wall{position:absolute;right:-9%;bottom:-24%;width:min(74%,68rem);mix-blend-mode:multiply;opacity:.9;-webkit-mask:linear-gradient(100deg,transparent 4%,#000 34%),linear-gradient(180deg,transparent 0%,#000 26%);-webkit-mask-composite:source-in;mask:linear-gradient(100deg,transparent 4%,#000 34%) intersect,linear-gradient(180deg,transparent 0%,#000 26%)}
 .hero__wall img{width:100%;filter:grayscale(1) contrast(1.1) brightness(1.08)}
 .hero__shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,16,92,.76) 0%,rgba(6,16,92,.3) 26%,rgba(6,16,92,0) 52%);border-radius:inherit}
-.hero__word{position:absolute;left:var(--hp);top:calc(var(--top) + 3.25rem + (min(31rem,60svh) - var(--f))*.5);display:flex;margin-left:-.045em;font-family:var(--font-display);font-size:var(--f);line-height:1;white-space:nowrap;transform:translate3d(calc(var(--hx,0)*1px),calc(var(--hy,0)*1px),0);will-change:transform;cursor:default;user-select:none;-webkit-user-select:none}
+.hero__word{position:absolute;left:var(--hp);top:calc(var(--top) + 3.25rem + (min(31rem,60svh) - var(--f)*1.36)*.5);display:flex;margin-left:-.045em;font-family:var(--font-display);font-size:var(--f);line-height:1;white-space:nowrap;transform:translate3d(calc(var(--hx,0)*1px),calc(var(--hy,0)*1px),0);will-change:transform;cursor:default;user-select:none;-webkit-user-select:none}
 /* każda litera ma własną grubość i szerokość (krój zmienny); fala biegnie za kursorem, a na telefonie przechodzi sama */
 .hl{display:block;flex:none;margin-right:-.03em;font-variation-settings:"wght" 560,"wdth" 114;animation:letter-in .95s calc(var(--i)*55ms + .1s) var(--ease-out) backwards}
+/* nazwisko: mniejsze, pod końcem imienia, obok ogonka litery „y” */
+.hero__sur{position:absolute;right:.02em;top:98%;font-size:.44em;font-variation-settings:"wght" 420,"wdth" 114;letter-spacing:-.012em;animation:letter-in .95s .62s var(--ease-out) backwards}
 @keyframes letter-in{from{opacity:0;translate:0 .42em}}
 /* ===== karta w hero: trzy czasowniki, każdy ze swoim zdaniem =====
    Czasowniki stoją jeden pod drugim jako duże napisy konturowe. Co kilka sekund kolejny „naświetla się” farbą od lewej
@@ -376,8 +378,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero__more .ico{width:1.1rem;height:1.1rem;transition:translate .25s var(--ease-out)}
 .hero__more:hover .ico{translate:0 .2rem}
 .hero__id{position:absolute;left:var(--hp);bottom:var(--hpb);animation:rise-in 1s .5s var(--ease-out) backwards}
-.hero__role{font-size:var(--text-xs);letter-spacing:.28em;text-transform:uppercase;color:var(--spark)}
-.hero__name{margin-top:.5rem;font-size:clamp(1.5rem,1.05rem + 1.55vw,2.25rem);line-height:1.05}
+.hero__role{font-size:clamp(.9375rem,.8rem + .5vw,1.25rem);line-height:1.2;letter-spacing:.2em;text-transform:uppercase;color:var(--spark)}
 .hero__mail{position:absolute;right:var(--hp);bottom:calc(var(--hpb) + .1rem);font-size:var(--text-lg);line-height:1.1;animation:rise-in 1s .6s var(--ease-out) backwards}
 .hero__mail:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .hero :focus-visible{outline-color:#fff}
@@ -389,7 +390,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .hero{display:flex;flex-direction:column;justify-content:flex-end;gap:1.75rem;min-height:0;
     --top:calc(var(--hero-gap) + 5.25rem);
     --f:min(calc((100vw - 2*var(--hp))/4.1),14rem);
-    padding:calc(var(--top) + var(--f)*1.35) var(--hp) calc(var(--hpb) + .25rem)}
+    padding:calc(var(--top) + var(--f)*1.72) var(--hp) calc(var(--hpb) + .25rem)}
   .sky{background:
     radial-gradient(70% 34% at 100% 0%,#fff 0%,rgba(214,234,255,.8) 30%,rgba(150,200,255,0) 74%),
     radial-gradient(90% 46% at 0% 100%,rgba(80,166,255,.9) 0%,rgba(60,140,255,0) 72%),
@@ -466,7 +467,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <span class="hero__shade" aria-hidden="true"></span>
   </div>
   <h1 class="sr-only">Krystian Baran, projektant graficzny</h1>
-  <div class="hero__word" id="hero-word" aria-hidden="true" data-parallax=".5"><span class="hl" style="--i:0">K</span><span class="hl" style="--i:1">r</span><span class="hl" style="--i:2">y</span><span class="hl" style="--i:3">s</span><span class="hl" style="--i:4">t</span><span class="hl" style="--i:5">i</span><span class="hl" style="--i:6">a</span><span class="hl" style="--i:7">n</span></div>
+  <div class="hero__word" id="hero-word" aria-hidden="true" data-parallax=".5"><span class="hl" style="--i:0">K</span><span class="hl" style="--i:1">r</span><span class="hl" style="--i:2">y</span><span class="hl" style="--i:3">s</span><span class="hl" style="--i:4">t</span><span class="hl" style="--i:5">i</span><span class="hl" style="--i:6">a</span><span class="hl" style="--i:7">n</span><span class="hero__sur">Baran</span></div>
   <div class="hero__panel" id="hero-panel" data-parallax=".4">
     <ol class="hv" id="hv">
       <li class="hv__i is-on"><button class="hv__w" type="button" aria-current="true"><span class="hv__t" data-t="Projektuję.">Projektuję.</span></button>
@@ -483,7 +484,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
   <div class="hero__id">
     <p class="hero__role">Projektant graficzny</p>
-    <p class="hero__name display">Krystian Baran</p>
   </div>
   <a class="hero__mail display" href="mailto:krystianbaran99@gmail.com">krystianbaran99@gmail.com</a>
 </section>
@@ -2555,7 +2555,7 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
   'use strict';
   var word = document.getElementById('hero-word');
   if (!word) return;
-  var L = [].slice.call(word.children), N = L.length;
+  var L = [].slice.call(word.querySelectorAll('.hl')), N = L.length;
   var ADV = [[370,647,696,499,753,867],[208,340,331,309,431,447],[254,492,558,439,601,673],[288,494,539,421,548,628],[163,330,330,287,433,471],[149,207,169,231,299,307],[344,592,640,470,654,730],[354,581,626,474,649,722]];
   var REST = { g: 560, d: 114 }, W0 = 0;
   function adv(i, g, d) {
