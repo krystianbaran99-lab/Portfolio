@@ -155,6 +155,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .btn--dark:hover{background:#000}
 .btn--sm{--h:2.5rem;padding-left:1rem;gap:.75rem;font-size:.9375rem}
 .btn--sm .btn__ico .ico{width:.9rem;height:.9rem}
+@media (max-width:20.5rem){.btn:not(.btn--sm){padding-left:1.1rem;gap:.6rem}}
+@media (max-width:16.5rem){.btn:not(.btn--sm){gap:.3rem;font-size:.8125rem}}
 
 /* drobne etykiety wersalikami używane jako nazwy pól */
 .tag{display:inline-flex;align-items:center;gap:.5rem;width:fit-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:.3rem .875rem;border-radius:999px;font-size:var(--text-xs);letter-spacing:.2em;text-transform:uppercase;line-height:1.5;white-space:nowrap}
@@ -1451,10 +1453,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 .wordmark text{fill:url(#wm-g) var(--accent);font-family:var(--font-display);font-weight:500;font-stretch:125%;font-variant-ligatures:none;font-feature-settings:"liga" 0}
 @media (min-width:56.25rem){.foot__cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:29.99rem){.foot__bottom .btn{width:100%}}
+/* adres na wąskim ekranie: litery mieszczą się w przycisku razem z kółkiem (adres ma ok. 13,8 em szerokości) */
+.foot__bottom{container-type:inline-size}
+@media (max-width:29.99rem){.foot__bottom .btn{width:100%;font-size:min(.9375rem,calc((100cqi - 3.95rem)/13.9))}}
 /* najwęższe telefony (320 px): adres w całości, bez kółka ze strzałką */
 @media (max-width:22.4375rem){
-  .foot__bottom .btn{justify-content:center;padding:0 .75rem;font-size:.875rem;font-stretch:100%}
+  .foot__bottom .btn{justify-content:center;padding:0 .75rem;font-size:min(.875rem,calc((100cqi - 1.5rem)/13.4));font-stretch:100%}
   .foot__bottom .btn .btn__ico{display:none}
 }
 </style>
