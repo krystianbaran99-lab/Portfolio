@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krystian Baran – portfolio</title>
+<link rel="alternate" hreflang="pl" href="https://krystianbaran.pro/">
+<link rel="alternate" hreflang="en" href="https://krystianbaran.pro/en/">
+<link rel="alternate" hreflang="x-default" href="https://krystianbaran.pro/en/">
 <meta name="claude:search" content="Strona portfolio projektanta graficznego Krystiana Barana. Pokazuje obszary jego pracy jako karty z przykładową realizacją: aplikacje mobilne (własna aplikacja szachowa Chessini wraz z filmami na TikToka), strony internetowe, stoiska targowe oraz projekty do druku (ulotki, kalendarze i opakowania). Każdą kartę można otworzyć jako galerię. Dalej są przewijana opowieść o druku, lista programów, które da się złapać i rozsypać, doświadczenie, kilka słów o nim, pytania i kontakt.">
 <meta name="description" content="Krystian Baran, projektant graficzny: opakowania, DTP, branding, stoiska targowe, UX/UI aplikacji i strony internetowe. Programy i wybrane realizacje.">
 <meta name="robots" content="noindex, nofollow">
@@ -253,6 +256,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hdr__contact:active{background:var(--accent-press)}
 .hdr__menu{display:none;width:2.5rem;border:1px solid var(--line)}
 .hdr__menu:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+/* przełącznik języka: na pasku skróty PL / EN, w menu na telefonie pełne nazwy */
+.lang{display:flex;align-items:center;font-family:var(--font-display);font-stretch:108%;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.lang>*{display:grid;place-items:center;height:2.5rem;border-radius:var(--hi);transition:color .2s,background-color .25s}
+.lang i{width:1px;height:.95rem;border-radius:0;background:currentColor;opacity:.28}
+.hdr .lang{font-size:.9375rem;margin-right:.25rem}
+.hdr .lang>:not(i){min-width:2.4rem;padding:0 .4rem}
+.hdr .lang a{color:var(--ink-soft)}
+.hdr .lang a:hover,.hdr .lang a:focus-visible{color:var(--ink);background:rgba(var(--a),.08)}
+.hdr .lang [aria-current]{color:var(--accent-text)}
+.menu .lang{margin-bottom:auto;gap:.9rem;font-size:1.125rem}
+.menu .lang>:not(i){height:2.75rem}
+.menu .lang a{color:rgba(255,255,255,.66);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:.35em}
+@media (max-width:61.99rem){.hdr .lang{display:none}}
 .hdr__progress{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
 .hdr__progress i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0))}
 @media (max-width:71.99rem){.hdr__name{display:none}}
@@ -456,6 +472,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <a class="nav__link" href="#faq">Pytania</a>
     </nav>
     <div class="hdr__right">
+      <div class="lang" role="group" aria-label="Język strony"><span aria-current="true">PL</span><i aria-hidden="true"></i><a href="en/" data-lang hreflang="en" lang="en" aria-label="English version">EN</a></div>
       <a class="hdr__contact" href="#kontakt">Kontakt</a>
       <button class="hdr__menu" id="menu-btn" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -464,6 +481,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </header>
 
 <div class="menu on-dark" id="menu" hidden>
+  <div class="lang" role="group" aria-label="Język strony"><span aria-current="true">Polski</span><i aria-hidden="true"></i><a href="en/" data-lang hreflang="en" lang="en">English</a></div>
   <nav aria-label="Menu">
     <ul class="menu__list">
       <li><a href="#projekty">Projekty<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></li>
@@ -4230,6 +4248,36 @@ html.cs-open,html:has(.cs:target){overflow:hidden}
   m.addEventListener('focusout', function (e) { if (e.relatedTarget && !m.contains(e.relatedTarget)) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
   addEventListener('resize', function () { close(); });
+})();
+</script>
+<script>
+/* Zmiana języka: druga wersja otwiera się w tym samym miejscu strony (także w otwartej realizacji). */
+(function () {
+  'use strict';
+  var K = 'kb-lang', L = 110;
+  function secs() { return [].slice.call(document.querySelectorAll('main > section[id], main > div[id], footer[id]')).filter(function (s) { return s.offsetHeight && !/^projekt-/.test(s.id); }); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-lang]');
+    if (!a) return;
+    var cs = document.documentElement.classList.contains('cs-open') && document.getElementById(location.hash.slice(1)), o = { t: Date.now() };
+    if (cs) { a.href = a.getAttribute('href').split('#')[0] + location.hash; o.c = cs.scrollTop / Math.max(1, cs.scrollHeight - cs.clientHeight); }
+    else secs().forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= L) { o.id = s.id; o.r = (L - r.top) / r.height; } });
+    if (scrollY < 40 && !cs) o.id = null;
+    try { sessionStorage.setItem(K, JSON.stringify(o)); } catch (x) {}
+  });
+  var o = null;
+  try { o = JSON.parse(sessionStorage.getItem(K)); sessionStorage.removeItem(K); } catch (x) {}
+  if (!o || Date.now() - o.t > 15000) return;
+  function go() {
+    if (o.c != null) { var c = document.getElementById(location.hash.slice(1)); if (c) c.scrollTo({ top: o.c * (c.scrollHeight - c.clientHeight), behavior: 'instant' }); return; }
+    var s = o.id && document.getElementById(o.id); if (!s) return;
+    var r = s.getBoundingClientRect(); scrollTo({ top: Math.max(0, r.top + scrollY + o.r * r.height - L), behavior: 'instant' });
+  }
+  var moved = false;
+  ['wheel', 'touchstart', 'keydown'].forEach(function (n) { addEventListener(n, function () { moved = true; }, { once: true, passive: true }); });
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; setTimeout(function () { history.scrollRestoration = 'auto'; }, 1500); }
+  go(); requestAnimationFrame(go); addEventListener('load', function () { if (!moved) go(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!moved) go(); });
 })();
 </script>
 </body>
